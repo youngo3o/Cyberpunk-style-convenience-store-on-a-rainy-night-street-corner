@@ -10,7 +10,7 @@
 
 ## 查看成品
 
-- 克隆仓库后，在浏览器中打开 [雨夜细看](转角小馆雨夜细看.html)，切换机位、动画和同机位对照图。
+- [在线打开雨夜细看](https://youngo3o.github.io/Cyberpunk-style-convenience-store-on-a-rainy-night-street-corner/)，切换机位、播放动画和查看同机位对照图。下载仓库后也可在浏览器中打开 `index.html`。
 - [高俯视](renders/v08/high.png) · [剖顶平面](renders/v08/cut.png) · [平移门近景](renders/v08/side.png)
 - [360° 环绕](NIGHT_MART_v08_360.mp4) · [开关门](NIGHT_MART_v08_door.mp4) · [路缘涟漪](NIGHT_MART_v08_puddle.mp4)
 
