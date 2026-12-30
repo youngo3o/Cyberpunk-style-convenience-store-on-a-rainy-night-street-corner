@@ -1,0 +1,34 @@
+# Local work, render intermediates and Blender backups
+/work/
+/renders/v08/orbit/
+*.blend[0-9]*
+__pycache__/
+
+# Earlier project versions kept locally
+/NIGHT_MART_360.mp4
+/NIGHT_MART_v0[1-6].blend
+/NIGHT_MART_v0[1-7]_*.mp4
+/玻璃门导视贴对比.html
+/灯光对比.html
+/屋顶与入口对比.html
+/转角小馆灯光对比.html
+/转角小馆对比.html
+/docs/夜航便利店-v0[1-5].md
+/docs/转角小馆-v0[67].md
+/docs/decisions-cyberpunk-corner-store.md
+/source/build.py
+/source/corner.py
+/source/decal.py
+/source/kitchen.py
+/source/rain.py
+/source/refine.py
+/source/street.py
+
+# Keep the three earlier stills used by the v08 showcase
+/renders/*.png
+/renders/v0[1-5]/
+/renders/v06/*
+!/renders/v06/aisle.png
+/renders/v07/*
+!/renders/v07/street.png
+!/renders/v07/food.png
