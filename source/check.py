@@ -1,4 +1,4 @@
-"""Read-only checks for NIGHT_MART_v01.blend. Load the blend first in background mode."""
+"""Read-only scene and turntable checks. Load the blend first in background mode."""
 import bpy, math
 import numpy as np
 s=bpy.context.scene

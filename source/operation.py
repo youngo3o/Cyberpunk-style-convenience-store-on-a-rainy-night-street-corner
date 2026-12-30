@@ -32,42 +32,6 @@ def mat(name,h,met=0,r=.42,glow=0):
         n.inputs['Emission Color'].default_value=rgb(h)
         n.inputs['Emission Strength'].default_value=glow
     return m
-def weather(name,a,b,scale,rough,dist,met=0,wet=False):
-    m=mat(name,a,met)
-    tree=m.node_tree
-    def add(n,x,y):
-        no=tree.nodes.new('ShaderNode'+n)
-        no.location=(x,y)
-        return no
-    def link(n,x,k,y): tree.links.new(n.outputs[x],k.inputs[y])
-    shader=tree.nodes['Principled BSDF']
-    t=add('NewGeometry',-1150,100)
-    def noise(k,y,detail):
-        n=add('TexNoise',-890,y)
-        link(t,'Position',n,'Vector')
-        n.inputs['Scale'].default_value=k
-        n.inputs['Detail'].default_value=detail
-        n.inputs['Roughness'].default_value=.68
-        return n
-    def ramp(n,low,high,dst,y,x1=.28,x2=.7):
-        q=add('ValToRGB',-570,y)
-        for el,col,pos in zip(q.color_ramp.elements,[low,high],[x1,x2]):
-            el.color=col
-            el.position=pos
-        link(n,'Fac',q,0)
-        link(q,0,shader,dst)
-        return q
-    n=noise(scale,350,6)
-    ramp(n,rgb(a),rgb(b),'Base Color',490,.26,.71)
-    l,h=rough
-    ramp(n,(l,l,l,1),(h,h,h,1),'Roughness',205,.415 if wet else .32,.57 if wet else .67)
-    n2=noise(76 if wet else 42,-175,4)
-    bump=add('Bump',-270,-340)
-    link(n2,0,bump,'Height')
-    bump.inputs['Distance'].default_value=dist
-    bump.inputs['Strength'].default_value=.5
-    link(bump,0,shader,'Normal')
-    return m
 # Each assembly has its own local axes. +x points right and -y faces the street.
 O=V((0,0,0))
 T=M.Identity(3)
@@ -125,8 +89,6 @@ quad=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
 def box(x,y,z,w,d,h,m):
     x0=x-w*.5;x1=x+w*.5;y0=y-d*.5;y1=y+d*.5
     geom([(i,j,k) for k in (z-h*.5,z+h*.5) for i,j in [(x0,y0),(x1,y0),(x1,y1),(x0,y1)]],quad,m)
-def slab(x1,y1,x2,y2,z,h,m):
-    box((x1+x2)/2,(y1+y2)/2,z,abs(x2-x1),abs(y2-y1),h,m)
 def poly(xy,z,h,m):
     n=len(xy)
     if sum((xy[i-1][0]*xy[i][1]-xy[i][0]*xy[i-1][1]) for i in range(n))<0:xy=xy[::-1]
@@ -144,14 +106,6 @@ def rod(v,w,r,m,n=10,r2=None):
     geom(vs,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]+[tuple(range(n,2*n)),tuple(reversed(range(n)))],m)
 def cyl(x,y,z,r,h,m,n=16,r2=None):rod((x,y,z-h/2),(x,y,z+h/2),r,m,n,r2)
 def disc(x,y,z,r,d,m,n=32):rod((x,y+d/2,z),(x,y-d/2,z),r,m,n)
-def pipe(pts,r,m,n=8):
-    for v,w in zip(pts,pts[1:]):rod(v,w,r,m,n)
-def ring(x,y,z,r,t,m,vert=False,n=40,lo=0,hi=tau,ratio=1):
-    pts=[(x+cos(a)*r,y if vert else y+sin(a)*r*ratio,z+sin(a)*r*ratio if vert else z) for a in [lo+(hi-lo)*i/n for i in range(n+1)]]
-    pipe(pts,t,m,6)
-def wire(a,b,drop,r,m=rubber):
-    pts=[V(a).lerp(V(b),i/20)-V((0,0,4*drop*(i/20)*(1-i/20))) for i in range(21)]
-    pipe(pts,r,m,7)
 def light(name,p,target,color,power,w,h=None,c=18,spec=1):
     l=bpy.data.lights.new(name,'AREA' if target else 'POINT')
     l.energy=power
@@ -167,39 +121,6 @@ def light(name,p,target,color,power,w,h=None,c=18,spec=1):
     o.location=world(*p)
     if target:o.rotation_euler=(world(*target)-o.location).to_track_quat('-Z','Y').to_euler()
     return o
-fonts={}
-txtcache={}
-def text(label,x,y,z,w,h,m,font='cn',depth=.012,slant=0):
-    key=(label,font,slant)
-    if key not in txtcache:
-        if font not in fonts:
-            f={'cn':'Dengb.ttf','reg':'Deng.ttf','b':'ariblk.ttf','n':'ARIALNB.TTF','r':'arialbd.ttf'}[font]
-            fonts[font]=bpy.data.fonts.load('C:/Windows/Fonts/'+f)
-        d=bpy.data.curves.new('glyph','FONT')
-        d.font=fonts[font];d.body=label
-        d.extrude=.1;d.shear=slant;d.resolution_u=5
-        o=bpy.data.objects.new('glyph',d)
-        s.collection.objects.link(o)
-        me=o.to_mesh()
-        bm=bmesh.new()
-        bm.from_mesh(me)
-        bmesh.ops.remove_doubles(bm,verts=bm.verts[:],dist=.00001)
-        bm.to_mesh(me)
-        bm.free()
-        vs=[v.co.copy() for v in me.vertices]
-        if vs:
-            sizes=[(min(k),max(k)-min(k)) for k in zip(*vs)]
-            vs=[tuple((val-mn)/max(sz,1e-6)-.5 for val,(mn,sz) in zip(p,sizes)) for p in vs]
-        txtcache[key]=(vs,[tuple(f.vertices) for f in me.polygons])
-        o.to_mesh_clear()
-        bpy.data.objects.remove(o,do_unlink=True)
-        bpy.data.curves.remove(d)
-    vs,fa=txtcache[key]
-    geom([(x+i*w,y-k*depth,z+j*h) for i,j,k in vs],fa,m)
-def panel(x,y,z,w,h,t,m):
-    for i in [-1,1]:
-        box(x+i*(w-t)/2,y,z,t,t,h,m)
-        box(x,y,z+i*(h-t)/2,w-2*t,t,t,m)
 
 def parent(ob,name):
     ob.parent=objs[name]
@@ -220,9 +141,6 @@ def cut(name,select):
     assert all(all(v in setpts for v in f.verts) for setpts in [set(pts)] for p in pts for f in p.link_faces)
     bmesh.ops.delete(bm,geom=pts,context='VERTS')
     bm.to_mesh(ob.data);bm.free();ob.data.update()
-def replace(name,lookup):
-    for slot in objs[name].material_slots:
-        if slot.material.name in lookup:slot.material=lookup[slot.material.name]
 def spot(name,p,target,c,pw,w,h,angle):
     ob=light(name,p,target,c,pw,w,h)
     ob.data.spread=math.radians(angle)
@@ -701,7 +619,6 @@ rain.data.update();wave.data.update()
 print('Standing water',len(seeds),'sites, minimum mask',min(sample(x,y) for x,y in seeds))
 
 
-for f in fonts.values():bpy.data.fonts.remove(f)
 camera('21  冷柜 · 茶饮乳品',(6.778,3.493,1.584),(6.087,5.26,1.616),27.5)
 camera('22  蒸笼 · 褶皱',(3.127,-.657,1.746),(2.904,1.037,1.293),46)
 camera('23  雨后 · 路缘',(7.962,-3.31,.79),(6.494,-1.378,-.044),42)

@@ -1,6 +1,7 @@
 # Local work, render intermediates and Blender backups
 /work/
 /renders/v08/orbit/
+/renders/v08/plan/
 *.blend[0-9]*
 __pycache__/
 
