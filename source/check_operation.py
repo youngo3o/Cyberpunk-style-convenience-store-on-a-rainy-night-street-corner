@@ -1,4 +1,4 @@
-"""Verify sliding clearance, product changes and the embedded pool field in v08."""
+"""Verify sliding clearance, product changes and the embedded pool field in the saved scene."""
 import bpy, math, numpy as np
 from mathutils import Vector as V
 s=bpy.context.scene

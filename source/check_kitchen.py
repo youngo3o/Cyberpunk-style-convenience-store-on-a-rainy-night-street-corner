@@ -1,4 +1,4 @@
-"""Inspect the actual v06 objects in the unchanged street, entry and decal cameras."""
+"""Check the food display, entry clearance and decal framing."""
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector

@@ -1,4 +1,4 @@
-"""In-memory checks. Run before check.py, check_weather.py and check_kitchen.py on v07."""
+"""Check street framing and entry lighting, then select the turntable for animation checks."""
 import bpy,math
 from bpy_extras.object_utils import world_to_camera_view as project
 from mathutils import Vector as V

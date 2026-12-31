@@ -1,4 +1,4 @@
-"""Verification of evaluated weather geometry and the A-frame sign in v03 and later."""
+"""Verify evaluated weather geometry and the A-frame sign."""
 import bpy
 import numpy as np
 s=bpy.context.scene

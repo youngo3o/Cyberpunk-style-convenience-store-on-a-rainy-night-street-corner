@@ -27,7 +27,7 @@ figure{margin:17px auto;position:relative;display:flex;justify-content:center;al
 h2{font-size:19px;font-weight:600}
 p{font-size:14px;color:#b8c8c9;margin:6px 0 20px}
 footer{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
-#swap{border:1px solid #567f80;color:var(--teal);font-size:14px;padding:5px 13px;border-radius:4px}#swap:hover{color:var(--gold);border-color:currentColor}#open{color:var(--teal);font-size:14px}
+#open{color:var(--teal);font-size:14px}
 @media(max-width:760px){header{gap:10px}nav{font-size:14px}#rail{gap:10px;overflow:auto;flex-wrap:nowrap}#rail img{width:105px}#mainImage,video{height:64vw}.line{gap:5px}h2{font-size:17px}}
 </style>
 <main>
@@ -36,24 +36,24 @@ footer{border-top:1px solid var(--line);padding-top:12px;font-size:14px}
 <nav id="topics" aria-label="查看主题"></nav>
 </header>
 <figure>
-<img id="mainImage" alt="斜切入口和临街包点柜" src="renders/v08/street.png">
+<img id="mainImage" alt="斜切入口和临街包点柜" src="renders/street.png">
 <video hidden controls playsinline muted loop preload="metadata"></video>
 </figure>
 <div id="rail" aria-label="切换画面"></div>
-<div class="line"><h2 id="title"></h2><nav aria-label="查看当前画面"><button id="swap" hidden></button><a id="open" target="_blank" rel="noopener">打开原图 ↗</a></nav></div>
+<div class="line"><h2 id="title"></h2><nav aria-label="查看当前画面"><a id="open" target="_blank" rel="noopener">打开原图 ↗</a></nav></div>
 <p id="desc"></p>
 <footer><nav aria-label="视频">
-<a href="NIGHT_MART_v08_door.mp4">▶　开关门</a>
-<a href="NIGHT_MART_v08_puddle.mp4">▶　路缘涟漪</a>
-<a href="NIGHT_MART_v08_360.mp4">▶　360° 环绕</a></nav>
-<a href="NIGHT_MART_v08.blend">Blender 工程 ↗</a></footer>
+<a href="night-mart-door.mp4">▶　开关门</a>
+<a href="night-mart-puddle.mp4">▶　路缘涟漪</a>
+<a href="night-mart-360.mp4">▶　360° 环绕</a></nav>
+<a href="night-mart.blend">Blender 工程 ↗</a></footer>
 </main>
 <script>
 const groups=[
 ['街角',[
 ['street','街对面','低机位看入口和南窗','活动门扇向两侧退开，柜台和热食柜在门左。门槛保留暖光。'],
 ['high','高俯视','屋面、两条街与路缘','屋面反光较宽，路缘附近的水面映出较清晰的橱窗和灯带。'],
-['high','环绕展示','完整模型 · 10 秒','沿用第七版转台路径，门扇、雨滴与涟漪随时间线播放。','360'],
+['high','环绕展示','完整模型 · 10 秒','门扇、雨滴与涟漪随镜头环绕播放。','360'],
 ['cut','剖顶平面','营业区与通道','从门槛看向冷柜，热食柜在收银台一侧。']]],
 ['平移门',[
 ['slide','开关门','自动平移门 · 4 秒','两扇门从中间分开，沿上方导轨滑到固定玻璃后面。全开时净宽约 1.30 米。','door'],
@@ -61,14 +61,13 @@ const groups=[
 ['slide','开启中','固定玻璃与活动门扇','上方机箱中央为下视感应器。两侧固定玻璃保留深色下框。'],
 ['open','全开','门洞与地面导向件','活动扇在固定玻璃内侧叠放，门中间没有拉手和凸起的通长轨道。'],
 ['side','斜侧','内外两层玻璃','固定玻璃与活动玻璃的中心面相距 95 毫米。'],
-['detail','磨砂贴','固定玻璃上的导视贴','保留上一版贴字位置，开关门时不随活动扇移动。']]],
+['detail','磨砂贴','固定玻璃上的导视贴','磨砂贴固定在外侧玻璃上，开关门时位置保持不动。']]],
 ['热食柜',[
 ['buns','包点近景','不同收口与起伏','三层分别摆放高圆、扁圆、长圆等包点。面皮向中心收拢，部分顶部有芝麻。'],
-['food','临街橱窗','收银台旁的蒸柜','层架和台面位置沿用第七版，包点按口味相邻陈列。']]],
+['food','临街橱窗','收银台旁的蒸柜','包点按口味分组陈列。']]],
 ['冷柜',[
 ['drinks','上三层','乳品与茶饮','纸盒、宽口乳瓶、窄颈茶瓶和矮罐成组摆放。局部留空，露出后排。'],
-['aisle','东窗通道','从东窗看后墙','沿着主通道看去，能从外形和瓶盖区分饮料类别。'],
-['aisle','第六版通道','第六版 · 东窗通道','第七版沿用这组陈列。',null,'v06']]],
+['aisle','东窗通道','从东窗看后墙','沿着主通道看去，能从外形和瓶盖区分饮料类别。']]],
 ['雨水',[
 ['curb','落雨近景','路缘与排水口 · 3 秒','路缘低洼处水面较平，波纹扩散时压弯倒影。','puddle'],
 ['curb','排水篦','路缘浅水','排水口周围水带变宽。水面和外侧沥青有不同的粗糙度与细小起伏。'],
@@ -76,35 +75,22 @@ const groups=[
 ['roof','屋面','设备底部与屋边','机组下方较干，屋边和支座周围保留较宽的潮湿反光。']]]
 ]
 const get=id=>document.getElementById(id),photo=get('mainImage'),clip=document.querySelector('video')
-const file=([name,,,,,version='v08'])=>'renders/'+version+'/'+name+'.png'
+const file=([name])=>'renders/'+name+'.png'
 function choose(list,i){Array.from(list.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
-const earlier={
- street:['renders/v07/street.png','第七版门扇合拢，门头保留欢迎光临字样。'],
- closed:['renders/v08/before_closed.png','原来的通长玻璃和拉手容易让人误以为要手动开门。'],
- buns:['renders/v08/before_buns.png','比较每层包点顶部的收口、侧面弧度与相邻两只的高度。'],
- food:['renders/v07/food.png','比较透过南窗看到的三层包点。'],
- drinks:['renders/v08/before_drinks.png','比较乳品和茶饮的瓶型、瓶盖以及各排留空。'],
- curb:['renders/v08/before_curb.png','对照排水篦周围的倒影、水圈和外侧沥青颗粒。']
-}
 function show(item,i){
  const [,label,title,info,movie]=item
- const src=movie?'NIGHT_MART_v08_'+movie+'.mp4':file(item)
+ const src=movie?'night-mart-'+movie+'.mp4':file(item)
  clip.pause()
  clip.hidden=!movie
  photo.hidden=!!movie
  if(movie){clip.poster=file(item);clip.src=src;clip.play().catch(()=>{})}
- else{photo.alt=title}
- const ref=!movie&&earlier[item[0]],swap=get('swap')
- swap.hidden=!ref
- function compare(prior){
-    if(!movie)photo.src=prior?ref[0]:src
-    get('title').textContent=ref?(prior?'第七版 · ':'第八版 · ')+title:title
-    get('desc').textContent=prior?ref[1]:info
-    get('open').href=prior?ref[0]:src
-    swap.textContent=prior?'返回第八版':'对照第七版'
-    swap.onclick=ref?()=>compare(!prior):null
+ else{
+    photo.alt=title
+    photo.src=src
  }
- compare(false)
+ get('title').textContent=title
+ get('desc').textContent=info
+ get('open').href=src
  get('open').textContent=movie?'打开视频 ↗':'打开原图 ↗'
  choose(get('rail'),i)
 }
